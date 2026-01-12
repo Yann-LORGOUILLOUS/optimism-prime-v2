@@ -1,9 +1,16 @@
-import { getDefaultConfig } from '@rainbow-me/rainbowkit';
-import { optimism } from 'wagmi/chains';
+import { createConfig, http } from 'wagmi'
+import { optimism } from 'wagmi/chains'
+import { injected, walletConnect } from 'wagmi/connectors'
 
-export const config = getDefaultConfig({
-  appName: 'Optimism Prime',
-  projectId: 'f35fde9923cfde6a98bc79961fcf756a',
+export const config = createConfig({
   chains: [optimism],
-  ssr: true,
-});
+  transports: {
+    [optimism.id]: http(),
+  },
+  connectors: [
+    injected(), 
+    walletConnect({
+      projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID!,
+    }),
+  ],
+})
